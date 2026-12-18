@@ -157,9 +157,10 @@ jobs:
           rm -rf work/decoded work/base-branded.apk
           java -Xmx6g -jar APKEditor.jar d -t xml -dex -f -i work/base.apk -o work/decoded
           python3 - <<'PY'
-          import re
+          import re, struct, subprocess, tempfile
           from pathlib import Path
 
+          root = Path("work/decoded")
           string_tag = re.compile(r'(<string\b[^>]*>)(.*?)(</string>)', re.S)
           block_tag = re.compile(r'(<(?:plurals|string-array|array)\b[^>]*>)(.*?)(</(?:plurals|string-array|array)>)', re.S)
 
@@ -171,7 +172,7 @@ jobs:
               return ''.join(parts)
 
           changed = 0
-          for p in Path("work/decoded").rglob("*.xml"):
+          for p in root.rglob("*.xml"):
               if "/values" not in str(p):
                   continue
               s = p.read_text(encoding="utf-8")
@@ -182,11 +183,101 @@ jobs:
               if new != s:
                   p.write_text(new, encoding="utf-8")
                   changed += 1
-          print(f"Updated value XML files: {changed}")
+          print("Updated value XML files:", changed)
+
+          def render_wordmark(png_path, mode):
+              data = png_path.read_bytes()
+              if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+                  return False
+              w, h = struct.unpack(">II", data[16:24])
+              if w < 8 or h < 8:
+                  return False
+              if mode == "light":
+                  stops = '<stop offset="0%" stop-color="#a5f3fc"/><stop offset="50%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#f0abfc"/>'
+              else:
+                  stops = '<stop offset="0%" stop-color="#0891b2"/><stop offset="50%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#be185d"/>'
+              font = max(6, h * 0.74)
+              svg = (
+                  '<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+                  '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0">{stops}</linearGradient></defs>'
+                  '<text x="50%" y="{y}" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" '
+                  'font-weight="bold" font-size="{font}" letter-spacing="-0.04em" fill="url(#g)" textLength="{tl}" lengthAdjust="spacingAndGlyphs">NoctaTube</text>'
+                  '</svg>'
+              ).format(w=w, h=h, y=h * 0.78, stops=stops, font=font, tl=w * 0.96)
+              with tempfile.NamedTemporaryFile("w", suffix=".svg", delete=False) as f:
+                  f.write(svg)
+                  svg_path = f.name
+              subprocess.run(["rsvg-convert", "-w", str(w), "-h", str(h), "-o", str(png_path), svg_path], check=True)
+              Path(svg_path).unlink(missing_ok=True)
+              return True
+
+          logo_count = 0
+          for p in root.rglob("*.png"):
+              name = p.name.lower()
+              if name == "yt_logo_text_light.png" and render_wordmark(p, "light"):
+                  logo_count += 1
+              elif name == "yt_logo_text_dark.png" and render_wordmark(p, "dark"):
+                  logo_count += 1
+          print("Replaced header logo images:", logo_count)
           PY
           java -Xmx6g -jar APKEditor.jar b -f -i work/decoded -o work/base-branded.apk
           ls -lh work/base.apk work/base-branded.apk
           mv work/base-branded.apk work/base.apk
+
+      - name: Neutralize ReVanced environment check
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, os, re, shutil, subprocess, tempfile, zipfile
+
+          rvp = "patches.rvp"
+          sdk = os.environ.get("ANDROID_HOME") or "/usr/local/lib/android/sdk"
+          cands = sorted(glob.glob(os.path.join(sdk, "build-tools", "*", "dexdump")))
+          dexdump = cands[-1] if cands else shutil.which("dexdump")
+          if not dexdump:
+              raise SystemExit("ERROR: dexdump not found to neutralize ReVanced environment check")
+          tmpdir = tempfile.mkdtemp(prefix="rvp-", dir="work")
+          patched = 0
+          with zipfile.ZipFile(rvp) as zin:
+              entries = [(info, zin.read(info.filename)) for info in zin.infolist()]
+          out_entries = []
+          for info, data in entries:
+              if info.filename.endswith(".dex") and len(data) > 64:
+                  dex_path = os.path.join(tmpdir, "classes.dex")
+                  with open(dex_path, "wb") as f:
+                      f.write(data)
+                  proc = subprocess.run([dexdump, "-d", dex_path], capture_output=True, text=True)
+                  if proc.returncode != 0:
+                      raise SystemExit("ERROR: dexdump failed: " + (proc.stderr[:500] or proc.stdout[:500]))
+                  buf = bytearray(data)
+                  for line in proc.stdout.splitlines():
+                      if "invoke-static" in line and "BaseCheckEnvironmentPatchKt" in line and "invokeCheck" in line:
+                          m = re.match(r"\s*([0-9a-fA-F]+):", line)
+                          if not m:
+                              continue
+                          off = int(m.group(1), 16)
+                          if buf[off] != 0x71:
+                              raise SystemExit("ERROR: unexpected opcode at " + hex(off) + ": " + hex(buf[off]))
+                          buf[off:off + 6] = b"\x00" * 6
+                          patched += 1
+                          print("Neutralized environment check hook at dex offset", hex(off))
+                  data = bytes(buf)
+              out_entries.append((info, data))
+          if patched < 1:
+              raise SystemExit("ERROR: environment check hook not found in patch bundle")
+          tmp_rvp = rvp + ".tmp"
+          with zipfile.ZipFile(tmp_rvp, "w") as zout:
+              for info, data in out_entries:
+                  zi = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+                  zi.compress_type = info.compress_type
+                  zi.external_attr = info.external_attr
+                  zi.internal_attr = info.internal_attr
+                  zi.create_system = info.create_system
+                  zout.writestr(zi, data)
+          shutil.move(tmp_rvp, rvp)
+          shutil.rmtree(tmpdir, ignore_errors=True)
+          print("Neutralized ReVanced environment check hooks:", patched)
+          PY
 
       - name: Patch YouTube
         env:
@@ -285,7 +376,8 @@ jobs:
             - 🌍 **Обход части региональных ограничений** — превью/аватарки, URL-редиректы
             - 📡 **Spoof video streams** — альтернативные клиенты видеопотока
             - 🎨 **Фирменный стиль NoctaTube** — своя иконка (неоновая монограмма N + Play) и название
-            - 🔤 **NoctaTube вместо YouTube** — надписи YouTube в интерфейсе заменены на NoctaTube
+            - 🔤 **NoctaTube вместо YouTube** — надписи YouTube в интерфейсе и логотип в шапке заменены на NoctaTube
+            - ✅ **Без проверки ReVanced** — убрано предупреждение о сторонней установке
             - ⚙️ **Патчи ReVanced** — свайпы яркости/громкости, выбор качества и скорости, зацикливание и другое
 
             ## 📥 Установка (туториал)
