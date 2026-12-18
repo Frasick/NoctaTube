@@ -7,15 +7,18 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Probe
         run: |
-          curl -fL --retry 3 -o patches.rvp https://api.revanced.app/v5/patches.rvp
-          unzip -p patches.rvp classes.dex > rvp.dex
-          DEXDUMP=$(ls -1 $ANDROID_HOME/build-tools/*/dexdump | tail -1)
-          $DEXDUMP -d rvp.dex > dump.txt
-          echo '--- around description string ---'
-          grep -n -B5 -A25 'Checks, if the application' dump.txt | head -100 || true
-          echo '--- class CheckEnvironmentPatchKt ---'
-          grep -n 'CheckEnvironmentPatchKt' dump.txt | head -20 || true
-          echo '--- Kotlin metadata/name strings near environment ---'
-          strings -a rvp.dex | grep -i -E 'check.?environment|environment.?check' | sort -u | head -30 || true
+          curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
+          echo '--- jar classes ---'
+          unzip -Z1 revanced-cli.jar | grep -i -E 'cli/command|patch' | head -80
+          echo '--- PatchCommand javap ---'
+          CP=$(unzip -Z1 revanced-cli.jar | grep -i 'cli/command/PatchCommand.class' | head -1 | sed 's#/#.#g;s#.class$##')
+          echo CP=$CP
+          javap -classpath revanced-cli.jar -p "$CP" 2>&1 | head -120 || true
+          echo '--- strings in PatchCommand ---'
+          unzip -p revanced-cli.jar "$(unzip -Z1 revanced-cli.jar | grep -i 'cli/command/PatchCommand.class' | head -1)" | strings -a | head -100 || true
