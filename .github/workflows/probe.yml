@@ -1,0 +1,49 @@
+name: Probe ReVanced
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Download tools
+        run: |
+          mkdir -p probe
+          curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
+          curl -fL --retry 3 -o patches.rvp https://api.revanced.app/v5/patches.rvp
+          curl -fL --retry 3 -o patches.rvp.asc https://api.revanced.app/v5/patches.rvp.asc
+          ls -lh revanced-cli.jar patches.rvp
+
+      - name: List versions
+        run: |
+          set +e
+          java -jar revanced-cli.jar list-versions -bp patches.rvp -u -f com.google.android.youtube > probe/versions.txt 2>&1
+          echo "exit=$?"
+          cat probe/versions.txt
+
+      - name: List patches
+        run: |
+          set +e
+          java -jar revanced-cli.jar list-patches -bp patches.rvp --options --packages --versions --index --filter-package-name com.google.android.youtube > probe/patches.txt 2>&1
+          echo "exit=$?"
+          wc -l probe/patches.txt
+          head -80 probe/patches.txt
+
+      - name: Commit probe results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe
+          git commit -m "Probe ReVanced patch metadata" || true
+          git push
