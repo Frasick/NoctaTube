@@ -77,6 +77,7 @@ jobs:
         env:
           PATCHES_URL: ${{ inputs.patches_url }}
           CLI_VERSION: ${{ inputs.cli_version }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           mkdir -p work dist
@@ -86,7 +87,10 @@ jobs:
           curl -fL --retry 3 -o APKEditor.jar "https://github.com/REAndroid/APKEditor/releases/download/V1.4.9/APKEditor-1.4.9.jar"
           curl -fL --retry 3 -o apkeep "https://github.com/EFForg/apkeep/releases/download/1.1.0/apkeep-x86_64-unknown-linux-gnu"
           chmod +x apkeep
-          GMS_URL=$(curl -fsSL "https://api.github.com/repos/ReVanced/GmsCore/releases/latest" | jq -r '[.assets[] | select(.name | endswith("-signed.apk")) | select(.name | contains("-hw-") | not)][0].browser_download_url')
+          GMS_URL=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/ReVanced/GmsCore/releases/latest" | jq -r '[.assets[] | select(.name | endswith("-signed.apk")) | select(.name | contains("-hw-") | not)][0].browser_download_url')
+          if [ -z "${GMS_URL}" ] || [ "${GMS_URL}" = "null" ] || ! echo "${GMS_URL}" | grep -q '^https://'; then
+            GMS_URL="https://github.com/ReVanced/GmsCore/releases/download/v0.3.13.2.250932/app.revanced.android.gms-250932004-signed.apk"
+          fi
           echo "GmsCore URL: ${GMS_URL}"
           curl -fL --retry 3 -o dist/GmsCore.apk "${GMS_URL}"
           ls -lh revanced-cli.jar patches.rvp APKEditor.jar apkeep dist/GmsCore.apk
