@@ -1,0 +1,42 @@
+name: BT N1
+
+on:
+  workflow_dispatch:
+    inputs:
+      youtube_version:
+        description: 'YouTube version (leave empty to auto-detect from patches)'
+        required: false
+        default: '20.26.46'
+      apk_url:
+        description: 'Direct URL to YouTube APK/XAPK (optional, overrides APKPure)'
+        required: false
+        default: ''
+      patches_url:
+        description: 'ReVanced patches .rvp URL'
+        required: false
+        default: 'https://api.revanced.app/v5/patches.rvp'
+      cli_version:
+        description: 'ReVanced CLI version'
+        required: false
+        default: 'v6.0.0'
+      app_name:
+        description: 'Display name of the patched app'
+        required: false
+        default: 'NoctaTube'
+      icon_url:
+        description: 'Optional ZIP URL with custom icon folders (mipmap-*)'
+        required: false
+        default: ''
+      release_tag:
+        description: 'Release tag (leave empty for auto)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
