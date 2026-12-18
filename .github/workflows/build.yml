@@ -23,10 +23,6 @@ on:
         description: 'Display name of the patched app'
         required: false
         default: 'NoctaTube'
-      icon_url:
-        description: 'Optional ZIP URL with custom icon folders (mipmap-*)'
-        required: false
-        default: ''
       release_tag:
         description: 'Release tag (leave empty for auto)'
         required: false
@@ -48,6 +44,36 @@ jobs:
 
       - name: Prepare keystore directory
         run: mkdir -p keystore
+
+      - name: Build app icon from SVG
+        run: |
+          set -euo pipefail
+          mkdir -p work/icon dist
+          if ! command -v rsvg-convert >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq librsvg2-bin
+          fi
+          SRC=branding/icon.svg
+          render() {
+            size="$1"
+            out="$2"
+            if command -v rsvg-convert >/dev/null 2>&1; then
+              rsvg-convert -w "$size" -h "$size" -o "$out" "$SRC"
+            else
+              convert -background none -density 384 "$SRC" -resize "${size}x${size}" "$out"
+            fi
+          }
+          for pair in "mipmap-mdpi:108" "mipmap-hdpi:162" "mipmap-xhdpi:216" "mipmap-xxhdpi:324" "mipmap-xxxhdpi:432"; do
+            dpi="${pair%%:*}"
+            size="${pair##*:}"
+            mkdir -p "work/icon/${dpi}"
+            render "$size" "work/icon/${dpi}/revanced_adaptive_background_custom.png"
+            convert -size "${size}x${size}" xc:none "PNG32:work/icon/${dpi}/revanced_adaptive_foreground_custom.png"
+          done
+          render 1024 "branding/icon.png"
+          render 1024 "dist/NoctaTube-icon.png"
+          find work/icon -type f | sort
+          ls -lh branding/icon.png dist/NoctaTube-icon.png
 
       - name: Download tools
         env:
@@ -123,62 +149,47 @@ jobs:
           ls -lh work/base.apk
           unzip -Z1 work/base.apk | grep -E '^(AndroidManifest.xml|classes.*\.dex|resources.arsc)$' | head
 
-      - name: Prepare custom icon
-        if: ${{ inputs.icon_url != '' }}
-        env:
-          ICON_URL: ${{ inputs.icon_url }}
-        run: |
-          set -euo pipefail
-          mkdir -p work/icon
-          curl -fL --retry 3 -o work/icon.zip "$ICON_URL"
-          unzip -o work/icon.zip -d work/icon
-          find work/icon -maxdepth 3 -type f | head -30
-
       - name: Patch YouTube
         env:
           APP_NAME: ${{ inputs.app_name }}
           YT_VERSION: ${{ steps.version.outputs.version }}
-          ICON_URL: ${{ inputs.icon_url }}
         run: |
           set -euo pipefail
-          ICON_DIR=""
-          if [ -n "${ICON_URL}" ]; then
-            ICON_DIR="$PWD/work/icon"
-            if [ ! -d "${ICON_DIR}/mipmap-xxxhdpi" ] && [ -d "$(find "${ICON_DIR}" -maxdepth 2 -type d -name 'mipmap-xxxhdpi' | head -n 1)" ]; then
-              ICON_DIR="$(dirname "$(find "${ICON_DIR}" -maxdepth 2 -type d -name 'mipmap-xxxhdpi' | head -n 1)")"
-            fi
-            echo "Icon dir: ${ICON_DIR}"
+          ICON_DIR="$PWD/work/icon"
+          if [ ! -d "${ICON_DIR}/mipmap-xxxhdpi" ]; then
+            echo "ERROR: generated icon mipmaps not found"
+            exit 1
           fi
+          echo "Icon dir: ${ICON_DIR}"
           ARGS=(-bp patches.rvp --purge)
           ARGS+=(-e "Hide ads" -e "Video ads" -e "SponsorBlock" -e "Return YouTube Dislike")
           ARGS+=(-e "Bypass image region restrictions" -e "Bypass URL redirects")
           ARGS+=(-e "Spoof video streams" -e "Remove background playback restrictions")
-          ARGS+=(-e "Custom branding" -O"App name=${APP_NAME}")
-          if [ -n "${ICON_DIR}" ]; then
-            ARGS+=(-O"Custom icon=${ICON_DIR}")
-          fi
+          ARGS+=(-e "Custom branding" -O"App name=${APP_NAME}" -O"Custom icon=${ICON_DIR}")
           ARGS+=(--keystore keystore/noctatube.keystore --signer NoctaTube)
           ARGS+=(-o "dist/${APP_NAME}-${YT_VERSION}.apk")
           echo "Patching with args:"
           printf '%q ' java -jar revanced-cli.jar patch "${ARGS[@]}" work/base.apk
           echo
           java -jar revanced-cli.jar patch "${ARGS[@]}" work/base.apk > work/patch.log 2>&1 || { tail -n 120 work/patch.log; exit 1; }
-          tail -n 60 work/patch.log
+          tail -n 80 work/patch.log
           ls -lh dist/
 
-      - name: Save signing keystore
+      - name: Save generated assets
         run: |
           set -euo pipefail
-          if [ -f keystore/noctatube.keystore ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add keystore/noctatube.keystore
-            if ! git diff --cached --quiet; then
-              git commit -m "Save NoctaTube signing keystore"
-              git push || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in keystore/noctatube.keystore branding/icon.png; do
+            if [ -f "$f" ]; then
+              git add "$f"
             fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update generated NoctaTube assets"
+            git push || true
           fi
-          ls -la keystore
+          ls -la keystore branding
 
       - name: Set release metadata
         id: meta
@@ -196,7 +207,7 @@ jobs:
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           APK="dist/${APP_NAME}-${YT_VERSION}.apk"
           echo "apk=${APK}" >> "$GITHUB_OUTPUT"
-          ls -lh "${APK}"
+          ls -lh "${APK}" dist/NoctaTube-icon.png
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -205,32 +216,67 @@ jobs:
           path: |
             dist/${{ inputs.app_name }}-${{ steps.version.outputs.version }}.apk
             dist/GmsCore.apk
+            dist/NoctaTube-icon.png
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          name: "${{ inputs.app_name }} ${{ steps.version.outputs.version }} (${{ steps.meta.outputs.tag }})"
+          name: "NoctaTube ${{ steps.version.outputs.version }}"
           body: |
-            ## ${{ inputs.app_name }} ${{ steps.version.outputs.version }}
+            <p align="center">
+              <img src="https://raw.githubusercontent.com/Frasick/NoctaTube/main/branding/icon.png" width="140" alt="NoctaTube">
+            </p>
 
-            Модифицированная сборка YouTube на базе ReVanced patches.
+            # NoctaTube ${{ steps.version.outputs.version }}
 
-            Что внутри:
-            - без рекламы (баннеры и видео-реклама)
-            - SponsorBlock (пропуск спонсорских вставок)
-            - Return YouTube Dislike
-            - фоновое воспроизведение
-            - обход региональных ограничений на изображения/превью и URL-редиректов
-            - Spoof video streams (альтернативные клиенты потока)
-            - название приложения: ${{ inputs.app_name }}
+            **Твой YouTube. Без рекламы. Без лишнего шума. Ночная сборка на базе ReVanced.**
 
-            Установка:
-            1. Установите GmsCore.apk (нужен для входа в Google-аккаунт).
-            2. Установите ${{ inputs.app_name }}-${{ steps.version.outputs.version }}.apk.
-            3. Если ранее была установлена другая сборка с тем же пакетом, сначала удалите её.
+            Сборка сделана из оригинального YouTube ${{ steps.version.outputs.version }}, пропатчена ReVanced и переименована в **NoctaTube** — со своей иконкой и названием.
+
+            ## ✨ Что внутри
+
+            - 🚫 **Без рекламы** — баннеры, реклама в ленте и видео-реклама убраны
+            - ⏭️ **SponsorBlock** — авто-пропуск спонсорских вставок, интро, аутро, самопиара
+            - 👎 **Return YouTube Dislike** — возвращает дизлайки под видео
+            - 🎧 **Фоновое воспроизведение** — звук продолжает играть при выключенном экране и в свёрнутом приложении
+            - 🌍 **Обход части региональных ограничений** — превью/аватарки, URL-редиректы
+            - 📡 **Spoof video streams** — альтернативные клиенты видеопотока
+            - 🎨 **Фирменный стиль NoctaTube** — своё название и иконка (луна + кнопка Play)
+            - ⚙️ **Патчи ReVanced** — свайпы яркости/громкости, выбор качества и скорости, зацикливание и другое
+
+            ## 📥 Установка (туториал)
+
+            **Шаг 1. Скачай оба файла из этого релиза**
+            - NoctaTube-${{ steps.version.outputs.version }}.apk
+            - GmsCore.apk
+
+            **Шаг 2. Установи GmsCore.apk**
+            Это микро-GMS для входа в Google-аккаунт. Разреши установку из неизвестных источников, если Android попросит.
+
+            **Шаг 3. Установи NoctaTube-${{ steps.version.outputs.version }}.apk**
+            Если раньше уже стояла другая сборка с тем же пакетом (app.revanced.android.youtube) — сначала удали её.
+
+            **Шаг 4. Открой NoctaTube и войди в аккаунт**
+            Если при входе просит выбрать аккаунт или браузер — выбери вход через GmsCore (MicroG).
+
+            **Шаг 5. Настрой под себя**
+            Настройки ReVanced находятся в приложении: иконка профиля → Настройки → ReVanced. Там можно настроить SponsorBlock, качество по умолчанию, тему и остальное.
+
+            ## ⚠️ Важно знать
+
+            - **Android 8.0+**, сборка под **arm64-v8a**.
+            - Приложение ставится как отдельное (пакет app.revanced.android.youtube) и не заменяет оригинальный YouTube.
+            - **Про РФ:** патчи убирают часть региональных ограничений (недоступные превью/аватарки, редиректы, альтернативные потоки), но замедление и блокировку YouTube на уровне оператора/провайдера APK обойти не может — для этого нужен VPN или прокси.
+            - Это неофициальная модификация. Не обновляй приложение через Google Play.
+
+            ## 🛠 Сборка
+
+            Исходники и workflow лежат в репозитории: [Frasick/NoctaTube](https://github.com/Frasick/NoctaTube).  
+            Пересобрать можно вручную: **Actions → Build NoctaTube → Run workflow**.
           files: |
             dist/${{ inputs.app_name }}-${{ steps.version.outputs.version }}.apk
             dist/GmsCore.apk
+            dist/NoctaTube-icon.png
           fail_on_unmatched_files: true
           make_latest: true
