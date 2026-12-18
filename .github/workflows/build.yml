@@ -156,19 +156,25 @@ jobs:
           import re
           from pathlib import Path
 
-          root = Path("work/decoded")
+          string_tag = re.compile(r'(<string\b[^>]*>)(.*?)(</string>)', re.S)
+          block_tag = re.compile(r'(<(?:plurals|string-array|array)\b[^>]*>)(.*?)(</(?:plurals|string-array|array)>)', re.S)
+
+          def replace_text_nodes(inner):
+              parts = re.split(r'(<[^>]+>)', inner)
+              for i in range(len(parts)):
+                  if not parts[i].startswith('<'):
+                      parts[i] = parts[i].replace('YouTube', 'NoctaTube')
+              return ''.join(parts)
+
           changed = 0
-          for p in root.rglob("*.xml"):
+          for p in Path("work/decoded").rglob("*.xml"):
               if "/values" not in str(p):
                   continue
               s = p.read_text(encoding="utf-8")
               if "YouTube" not in s:
                   continue
-              parts = re.split(r"(<[^>]+>)", s)
-              for i, part in enumerate(parts):
-                  if not part.startswith("<"):
-                      parts[i] = part.replace("YouTube", "NoctaTube")
-              new = "".join(parts)
+              new = string_tag.sub(lambda m: m.group(1) + replace_text_nodes(m.group(2)) + m.group(3), s)
+              new = block_tag.sub(lambda m: m.group(1) + replace_text_nodes(m.group(2)) + m.group(3), new)
               if new != s:
                   p.write_text(new, encoding="utf-8")
                   changed += 1
