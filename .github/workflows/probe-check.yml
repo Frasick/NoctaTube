@@ -7,16 +7,13 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
       - name: Probe
         run: |
-          curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
-          echo '--- patcher patch classes ---'
-          unzip -Z1 revanced-cli.jar | grep -E 'app/revanced/patcher/patch/(Patch|BytecodePatch|PatchBuilder)' | head -40
-          echo '--- PatchKt ---'
-          javap -classpath revanced-cli.jar -c -p app.revanced.patcher.patch.PatchKt 2>&1 | grep -n -B3 -A60 'bytecodePatch\$default' | head -140 || true
-          echo '--- Patch classes names/defaults ---'
-          for c in app.revanced.patcher.patch.Patch app.revanced.patcher.patch.BytecodePatchBuilder app.revanced.patcher.patch.PatchBuilder; do echo "== $c"; javap -classpath revanced-cli.jar -c -p "$c" 2>&1 | grep -n -E 'ldc|String|name|Patch' | head -60 || true; done
+          curl -fL --retry 3 -o patches.rvp https://api.revanced.app/v5/patches.rvp
+          unzip -p patches.rvp classes.dex > rvp.dex
+          DEXDUMP=$(ls -1 $ANDROID_HOME/build-tools/*/dexdump | tail -1)
+          $DEXDUMP -d rvp.dex > dump.txt
+          echo '--- references to getCheckEnvironmentPatch ---'
+          grep -n 'CheckEnvironmentPatchKt' dump.txt | grep -v 'Class descriptor\|#0\|#1\|#2' | head -60 || true
+          echo '--- youtube CheckEnvironmentPatchKt class code ---'
+          awk '/Class descriptor  : .*youtube\/misc\/check\/CheckEnvironmentPatchKt/{f=1} f{print} f&&/^  source_file_idx/{exit}' dump.txt | head -160 || true
