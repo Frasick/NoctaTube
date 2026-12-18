@@ -15,9 +15,15 @@ jobs:
         run: |
           curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
           curl -fL --retry 3 -o patches.rvp https://api.revanced.app/v5/patches.rvp
+          echo '--- cli patch help ---'
+          java -jar revanced-cli.jar patch -h 2>&1 | head -120
+          echo '--- list-patches help ---'
+          java -jar revanced-cli.jar list-patches -h 2>&1 | head -80
+          echo '--- rvp listing ---'
+          unzip -l patches.rvp | head -40
+          echo '--- search bundle dex for check env ---'
+          for e in $(unzip -Z1 patches.rvp | grep -E '\.(dex|jar)$' | head -20); do echo ENTRY=$e; unzip -p patches.rvp "$e" > /tmp/entry.bin; file /tmp/entry.bin; strings -a /tmp/entry.bin | grep -i -E 'Check environment|checkEnvironment|checks, if the application' | head -10 || true; done
+          echo '--- all names in patches.txt ---'
           java -jar revanced-cli.jar list-patches -bp patches.rvp --options --packages --versions --index --filter-package-name com.google.android.youtube > patches.txt
-          wc -l patches.txt
-          echo '--- first 60 lines ---'
-          head -60 patches.txt
-          echo '--- check matches ---'
-          grep -n -i -E 'environment|check|patched' patches.txt | head -80 || true
+          grep -c '^Name:' patches.txt || true
+          grep -E 'Name:|Index' patches.txt | head -160
