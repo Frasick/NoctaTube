@@ -55,20 +55,18 @@ jobs:
           fi
           SRC=branding/icon.svg
           render() {
-            size="$1"
-            out="$2"
-            if command -v rsvg-convert >/dev/null 2>&1; then
-              rsvg-convert -w "$size" -h "$size" -o "$out" "$SRC"
-            else
-              convert -background none -density 384 "$SRC" -resize "${size}x${size}" "$out"
-            fi
+            rsvg-convert -w "$1" -h "$1" -o "$2" "$SRC"
+          }
+          transparent() {
+            printf '<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s"/>' "$1" "$1" > work/transparent.svg
+            rsvg-convert -w "$1" -h "$1" -o "$2" work/transparent.svg
           }
           for pair in "mipmap-mdpi:108" "mipmap-hdpi:162" "mipmap-xhdpi:216" "mipmap-xxhdpi:324" "mipmap-xxxhdpi:432"; do
             dpi="${pair%%:*}"
             size="${pair##*:}"
             mkdir -p "work/icon/${dpi}"
             render "$size" "work/icon/${dpi}/revanced_adaptive_background_custom.png"
-            convert -size "${size}x${size}" xc:none "PNG32:work/icon/${dpi}/revanced_adaptive_foreground_custom.png"
+            transparent "$size" "work/icon/${dpi}/revanced_adaptive_foreground_custom.png"
           done
           render 1024 "branding/icon.png"
           render 1024 "dist/NoctaTube-icon.png"
