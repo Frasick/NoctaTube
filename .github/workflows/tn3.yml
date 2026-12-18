@@ -1,0 +1,63 @@
+name: BT N3
+
+on:
+  workflow_dispatch:
+    inputs:
+      youtube_version:
+        description: 'YouTube version (leave empty to auto-detect from patches)'
+        required: false
+        default: '20.26.46'
+      apk_url:
+        description: 'Direct URL to YouTube APK/XAPK (optional, overrides APKPure)'
+        required: false
+        default: ''
+      patches_url:
+        description: 'ReVanced patches .rvp URL'
+        required: false
+        default: 'https://api.revanced.app/v5/patches.rvp'
+      cli_version:
+        description: 'ReVanced CLI version'
+        required: false
+        default: 'v6.0.0'
+      app_name:
+        description: 'Display name of the patched app'
+        required: false
+        default: 'NoctaTube'
+      icon_url:
+        description: 'Optional ZIP URL with custom icon folders (mipmap-*)'
+        required: false
+        default: ''
+      release_tag:
+        description: 'Release tag (leave empty for auto)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+
+      - name: Prepare signing keystore
+        run: |
+          set -euo pipefail
+          mkdir -p keystore
+          if [ ! -f keystore/noctatube.keystore ]; then
+            keytool -genkeypair -v -keystore keystore/noctatube.keystore -storepass noctatube -keypass noctatube -alias NoctaTube -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NoctaTube, OU=NoctaTube, O=NoctaTube, L=Moscow, C=RU" || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add keystore/noctatube.keystore
+            git commit -m "Add NoctaTube signing keystore" || true
+            git push || true
+          fi
+          ls -la keystore
