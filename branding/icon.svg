@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060314"/>
+      <stop offset="45%" stop-color="#0d0726"/>
+      <stop offset="100%" stop-color="#03020c"/>
+    </linearGradient>
+    <radialGradient id="nebulaViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#4c1d95" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#0e7490" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0e7490" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#831843" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#831843" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moonGrad" x1="0%" y1="15%" x2="95%" y2="90%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="45%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="playGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#e0f7ff"/>
+      <stop offset="35%" stop-color="#67e8f9"/>
+      <stop offset="72%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="playRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#a5f3fc" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f0abfc" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="crescentMask">
+      <rect width="1024" height="1024" fill="#000"/>
+      <circle cx="430" cy="520" r="238" fill="#fff"/>
+      <circle cx="528" cy="448" r="212" fill="#000"/>
+    </mask>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+    <filter id="tightGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="playShadow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="26" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.85  0 0 0 0 1  0 0 0 0.9 0" result="colored"/>
+      <feMerge>
+        <feMergeNode in="colored"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="250" cy="230" r="430" fill="url(#nebulaViolet)"/>
+  <circle cx="810" cy="720" r="440" fill="url(#nebulaCyan)"/>
+  <circle cx="770" cy="230" r="360" fill="url(#nebulaPink)"/>
+  <circle cx="250" cy="820" r="330" fill="url(#nebulaViolet)" opacity="0.55"/>
+  <g fill="#ffffff">
+    <circle cx="150" cy="160" r="2.6" opacity="0.85"/>
+    <circle cx="262" cy="112" r="1.8" opacity="0.65"/>
+    <circle cx="352" cy="188" r="2.2" opacity="0.7"/>
+    <circle cx="858" cy="138" r="2.8" opacity="0.9"/>
+    <circle cx="760" cy="86" r="1.8" opacity="0.6"/>
+    <circle cx="914" cy="268" r="2.2" opacity="0.7"/>
+    <circle cx="116" cy="420" r="2" opacity="0.65"/>
+    <circle cx="886" cy="520" r="2.4" opacity="0.7"/>
+    <circle cx="138" cy="690" r="2.2" opacity="0.65"/>
+    <circle cx="238" cy="884" r="2.6" opacity="0.75"/>
+    <circle cx="520" cy="906" r="2" opacity="0.6"/>
+    <circle cx="812" cy="892" r="2.4" opacity="0.75"/>
+    <circle cx="920" cy="760" r="1.8" opacity="0.55"/>
+  </g>
+  <g fill="#a5f3fc" opacity="0.8">
+    <circle cx="700" cy="160" r="1.6"/>
+    <circle cx="188" cy="304" r="1.7"/>
+    <circle cx="842" cy="390" r="1.6"/>
+    <circle cx="324" cy="846" r="1.6"/>
+  </g>
+  <g transform="rotate(-18 512 512)">
+    <ellipse cx="512" cy="512" rx="388" ry="300" fill="none" stroke="url(#ringGrad)" stroke-width="3" opacity="0.65"/>
+    <ellipse cx="512" cy="512" rx="352" ry="268" fill="none" stroke="url(#ringGrad)" stroke-width="1.5" opacity="0.4"/>
+  </g>
+  <g filter="url(#softGlow)" opacity="0.85">
+    <rect width="1024" height="1024" fill="url(#moonGrad)" mask="url(#crescentMask)"/>
+  </g>
+  <g filter="url(#tightGlow)">
+    <rect width="1024" height="1024" fill="url(#moonGrad)" mask="url(#crescentMask)"/>
+  </g>
+  <circle cx="430" cy="520" r="234" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.22" mask="url(#crescentMask)"/>
+  <g filter="url(#playShadow)">
+    <path d="M570 410 Q570 388 592 400 L748 490 Q770 503 748 516 L592 606 Q570 618 570 596 Z" fill="url(#playGrad)"/>
+  </g>
+  <path d="M570 410 Q570 388 592 400 L748 490 Q770 503 748 516 L592 606 Q570 618 570 596 Z"
+        fill="url(#playGrad)" stroke="url(#playRim)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M590 418 L722 494 Q732 500 722 506 L596 578 Q588 582 588 572 Z"
+        fill="url(#shine)" opacity="0.55"/>
+  <g fill="#ffffff" filter="url(#tightGlow)">
+    <path d="M792 322 l7 20 l20 7 l-20 7 l-7 20 l-7 -20 l-20 -7 l20 -7 z" opacity="0.9"/>
+    <path d="M258 292 l5 14 l14 5 l-14 5 l-5 14 l-5 -14 l-14 -5 l14 -5 z" opacity="0.75"/>
+  </g>
+</svg>
