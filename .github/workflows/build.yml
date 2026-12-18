@@ -147,6 +147,24 @@ jobs:
           ls -lh work/base.apk
           unzip -Z1 work/base.apk | grep -E '^(AndroidManifest.xml|classes.*\.dex|resources.arsc)$' | head
 
+      - name: Replace YouTube with NoctaTube in app strings
+        run: |
+          set -euo pipefail
+          rm -rf work/decoded work/base-branded.apk
+          java -Xmx6g -jar APKEditor.jar d -t xml -dex -f -i work/base.apk -o work/decoded
+          echo "Decoded layout:"
+          find work/decoded -maxdepth 4 -type d | head -40
+          mapfile -t VALUE_FILES < <(find work/decoded -type f -name '*.xml' | grep '/values' || true)
+          echo "Value XML files: ${#VALUE_FILES[@]}"
+          printf '%s\n' "${VALUE_FILES[@]}" | xargs -r grep -l 'YouTube' > work/yt-files.txt || true
+          echo "Files containing YouTube: $(wc -l < work/yt-files.txt)"
+          head -20 work/yt-files.txt || true
+          xargs -r -a work/yt-files.txt sed -i 's/YouTube/NoctaTube/g'
+          echo "Remaining YouTube occurrences in value files: $(grep -rl 'YouTube' work/decoded | wc -l || true)"
+          java -Xmx6g -jar APKEditor.jar b -f -i work/decoded -o work/base-branded.apk
+          ls -lh work/base.apk work/base-branded.apk
+          mv work/base-branded.apk work/base.apk
+
       - name: Patch YouTube
         env:
           APP_NAME: ${{ inputs.app_name }}
@@ -172,6 +190,9 @@ jobs:
           java -jar revanced-cli.jar patch "${ARGS[@]}" work/base.apk > work/patch.log 2>&1 || { tail -n 120 work/patch.log; exit 1; }
           tail -n 80 work/patch.log
           ls -lh dist/
+
+          echo "Icon resources inside APK:"
+          unzip -l "dist/${APP_NAME}-${YT_VERSION}.apk" | grep -E 'revanced_launcher_custom|revanced_adaptive_(background|foreground)_custom' | head -20 || true
 
       - name: Save generated assets
         run: |
