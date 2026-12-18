@@ -15,10 +15,4 @@ jobs:
         run: |
           curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
           javap -classpath revanced-cli.jar -c -p app.revanced.cli.command.PatchCommand > pc.txt
-          echo '--- filterPatchSelection ---'
-          awk '/filterPatchSelection\(/{flag=1} flag{print} /^$/{if(flag){c++; if(c>0 && flag) {flag=0}}}' pc.txt | head -220
-          echo '--- call section mentioning disable ---'
-          grep -n -i -E 'disable|Selection|index|name' pc.txt | head -60
-          echo '--- DisableSelection classes ---'
-          javap -classpath revanced-cli.jar -c -p 'app.revanced.cli.command.PatchCommand$Selection$DisableSelection' 2>&1 | head -120 || true
-          javap -classpath revanced-cli.jar -c -p 'app.revanced.cli.command.PatchCommand$Selection$DisableSelection$DisableSelector' 2>&1 | head -160 || true
+          sed -n '700,930p' pc.txt
