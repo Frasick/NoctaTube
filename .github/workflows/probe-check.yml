@@ -7,23 +7,15 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
       - name: Probe
         run: |
-          curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
           curl -fL --retry 3 -o patches.rvp https://api.revanced.app/v5/patches.rvp
-          echo '--- cli patch help ---'
-          java -jar revanced-cli.jar patch -h 2>&1 | head -120
-          echo '--- list-patches help ---'
-          java -jar revanced-cli.jar list-patches -h 2>&1 | head -80
-          echo '--- rvp listing ---'
-          unzip -l patches.rvp | head -40
-          echo '--- search bundle dex for check env ---'
-          for e in $(unzip -Z1 patches.rvp | grep -E '\.(dex|jar)$' | head -20); do echo ENTRY=$e; unzip -p patches.rvp "$e" > /tmp/entry.bin; file /tmp/entry.bin; strings -a /tmp/entry.bin | grep -i -E 'Check environment|checkEnvironment|checks, if the application' | head -10 || true; done
-          echo '--- all names in patches.txt ---'
-          java -jar revanced-cli.jar list-patches -bp patches.rvp --options --packages --versions --index --filter-package-name com.google.android.youtube > patches.txt
-          grep -c '^Name:' patches.txt || true
-          grep -E 'Name:|Index' patches.txt | head -160
+          unzip -p patches.rvp classes.dex > rvp.dex
+          DEXDUMP=$(ls -1 $ANDROID_HOME/build-tools/*/dexdump | tail -1)
+          $DEXDUMP -d rvp.dex > dump.txt
+          echo '--- around description string ---'
+          grep -n -B5 -A25 'Checks, if the application' dump.txt | head -100 || true
+          echo '--- class CheckEnvironmentPatchKt ---'
+          grep -n 'CheckEnvironmentPatchKt' dump.txt | head -20 || true
+          echo '--- Kotlin metadata/name strings near environment ---'
+          strings -a rvp.dex | grep -i -E 'check.?environment|environment.?check' | sort -u | head -30 || true
