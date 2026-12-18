@@ -152,15 +152,28 @@ jobs:
           set -euo pipefail
           rm -rf work/decoded work/base-branded.apk
           java -Xmx6g -jar APKEditor.jar d -t xml -dex -f -i work/base.apk -o work/decoded
-          echo "Decoded layout:"
-          find work/decoded -maxdepth 4 -type d | head -40
-          mapfile -t VALUE_FILES < <(find work/decoded -type f -name '*.xml' | grep '/values' || true)
-          echo "Value XML files: ${#VALUE_FILES[@]}"
-          printf '%s\n' "${VALUE_FILES[@]}" | xargs -r grep -l 'YouTube' > work/yt-files.txt || true
-          echo "Files containing YouTube: $(wc -l < work/yt-files.txt)"
-          head -20 work/yt-files.txt || true
-          xargs -r -a work/yt-files.txt sed -i 's/YouTube/NoctaTube/g'
-          echo "Remaining YouTube occurrences in value files: $(grep -rl 'YouTube' work/decoded | wc -l || true)"
+          python3 - <<'PY'
+import re
+from pathlib import Path
+
+root = Path("work/decoded")
+changed = 0
+for p in root.rglob("*.xml"):
+    if "/values" not in str(p):
+        continue
+    s = p.read_text(encoding="utf-8")
+    if "YouTube" not in s:
+        continue
+    parts = re.split(r"(<[^>]+>)", s)
+    for i, part in enumerate(parts):
+        if not part.startswith("<"):
+            parts[i] = part.replace("YouTube", "NoctaTube")
+    new = "".join(parts)
+    if new != s:
+        p.write_text(new, encoding="utf-8")
+        changed += 1
+print(f"Updated value XML files: {changed}")
+PY
           java -Xmx6g -jar APKEditor.jar b -f -i work/decoded -o work/base-branded.apk
           ls -lh work/base.apk work/base-branded.apk
           mv work/base-branded.apk work/base.apk
