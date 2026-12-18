@@ -14,5 +14,9 @@ jobs:
       - name: Probe
         run: |
           curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
-          javap -classpath revanced-cli.jar -c -p app.revanced.cli.command.PatchCommand > pc.txt
-          sed -n '700,930p' pc.txt
+          echo '--- patcher patch classes ---'
+          unzip -Z1 revanced-cli.jar | grep -E 'app/revanced/patcher/patch/(Patch|BytecodePatch|PatchBuilder)' | head -40
+          echo '--- PatchKt ---'
+          javap -classpath revanced-cli.jar -c -p app.revanced.patcher.patch.PatchKt 2>&1 | grep -n -B3 -A60 'bytecodePatch\$default' | head -140 || true
+          echo '--- Patch classes names/defaults ---'
+          for c in app.revanced.patcher.patch.Patch app.revanced.patcher.patch.BytecodePatchBuilder app.revanced.patcher.patch.PatchBuilder; do echo "== $c"; javap -classpath revanced-cli.jar -c -p "$c" 2>&1 | grep -n -E 'ldc|String|name|Patch' | head -60 || true; done
