@@ -1,0 +1,1843 @@
+INFO: Name: Export all activities
+Description: Makes all app activities exportable.
+Enabled: false
+
+Name: Hide ADB status
+Description: Hides enabled development settings and/or ADB.
+Enabled: false
+
+Name: Hide app icon
+Description: Hides the app icon from the Android launcher.
+Enabled: false
+
+Name: Spoof build info
+Description: Spoofs the information about the current build.
+Enabled: false
+Options:
+	Name: Board
+	Description: The name of the underlying board, like "goldfish".
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Bootloader
+	Description: The system bootloader version number.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Brand
+	Description: The consumer-visible brand with which the product/hardware will be associated, if any.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: CPU ABI
+	Description: This field was deprecated in API level 21. Use SUPPORTED_ABIS instead.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: CPU ABI 2
+	Description: This field was deprecated in API level 21. Use SUPPORTED_ABIS instead.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Device
+	Description: The name of the industrial design.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Display
+	Description: A build ID string meant for displaying to the user.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Fingerprint
+	Description: A string that uniquely identifies this build.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Hardware
+	Description: The name of the hardware (from the kernel command line or /proc).
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Host
+	Description: The host.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: ID
+	Description: Either a changelist number, or a label like "M4-rc20".
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Manufacturer
+	Description: The manufacturer of the product/hardware.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Model
+	Description: The end-user-visible name for the end product.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: ODM SKU
+	Description: The SKU of the device as set by the original design manufacturer (ODM).
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Product
+	Description: The name of the overall product.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Radio
+	Description: This field was deprecated in API level 15. The radio firmware version is frequently not available when this class is initialized, leading to a blank or "unknown" value for this string. Use getRadioVersion() instead.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Serial
+	Description: This field was deprecated in API level 26. Use getSerial() instead.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: SKU
+	Description: The SKU of the hardware (from the kernel command line).
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: SOC manufacturer
+	Description: The manufacturer of the device's primary system-on-chip.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: SOC model
+	Description: The model name of the device's primary system-on-chip.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Tags
+	Description: Comma-separated tags describing the build, like "unsigned,debug".
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Time
+	Description: The time at which the build was produced, given in milliseconds since the UNIX epoch.
+	Required: false
+	
+	Type: kotlin.Long
+	
+	Name: Type
+	Description: The type of build, like "user" or "eng".
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: User
+	Description: The user.
+	Required: false
+	
+	Type: kotlin.String
+
+Name: Hide mock location
+Description: Prevents the app from knowing the device location is being mocked by a third party app.
+Enabled: false
+
+Name: Spoof SIM provider
+Description: Spoofs information about the SIM card provider.
+Enabled: false
+Options:
+	Name: Network ISO country code
+	Description: ISO-3166-1 alpha-2 country code equivalent for the SIM provider's country code.
+	Required: false
+	
+	Possible values:
+		AD (Andorra)
+		AE (United Arab Emirates)
+		AF (Afghanistan)
+		AG (Antigua & Barbuda)
+		AI (Anguilla)
+		AL (Albania)
+		AM (Armenia)
+		AO (Angola)
+		AQ (Antarctica)
+		AR (Argentina)
+		AS (American Samoa)
+		AT (Austria)
+		AU (Australia)
+		AW (Aruba)
+		AX (Åland Islands)
+		AZ (Azerbaijan)
+		BA (Bosnia & Herzegovina)
+		BB (Barbados)
+		BD (Bangladesh)
+		BE (Belgium)
+		BF (Burkina Faso)
+		BG (Bulgaria)
+		BH (Bahrain)
+		BI (Burundi)
+		BJ (Benin)
+		BL (St. Barthélemy)
+		BM (Bermuda)
+		BN (Brunei)
+		BO (Bolivia)
+		BQ (Caribbean Netherlands)
+		BR (Brazil)
+		BS (Bahamas)
+		BT (Bhutan)
+		BV (Bouvet Island)
+		BW (Botswana)
+		BY (Belarus)
+		BZ (Belize)
+		CA (Canada)
+		CC (Cocos (Keeling) Islands)
+		CD (Congo - Kinshasa)
+		CF (Central African Republic)
+		CG (Congo - Brazzaville)
+		CH (Switzerland)
+		CI (Côte d’Ivoire)
+		CK (Cook Islands)
+		CL (Chile)
+		CM (Cameroon)
+		CN (China)
+		CO (Colombia)
+		CR (Costa Rica)
+		CU (Cuba)
+		CV (Cape Verde)
+		CW (Curaçao)
+		CX (Christmas Island)
+		CY (Cyprus)
+		CZ (Czechia)
+		DE (Germany)
+		DJ (Djibouti)
+		DK (Denmark)
+		DM (Dominica)
+		DO (Dominican Republic)
+		DZ (Algeria)
+		EC (Ecuador)
+		EE (Estonia)
+		EG (Egypt)
+		EH (Western Sahara)
+		ER (Eritrea)
+		ES (Spain)
+		ET (Ethiopia)
+		FI (Finland)
+		FJ (Fiji)
+		FK (Falkland Islands)
+		FM (Micronesia)
+		FO (Faroe Islands)
+		FR (France)
+		GA (Gabon)
+		GB (United Kingdom)
+		GD (Grenada)
+		GE (Georgia)
+		GF (French Guiana)
+		GG (Guernsey)
+		GH (Ghana)
+		GI (Gibraltar)
+		GL (Greenland)
+		GM (Gambia)
+		GN (Guinea)
+		GP (Guadeloupe)
+		GQ (Equatorial Guinea)
+		GR (Greece)
+		GS (South Georgia & South Sandwich Islands)
+		GT (Guatemala)
+		GU (Guam)
+		GW (Guinea-Bissau)
+		GY (Guyana)
+		HK (Hong Kong SAR China)
+		HM (Heard & McDonald Islands)
+		HN (Honduras)
+		HR (Croatia)
+		HT (Haiti)
+		HU (Hungary)
+		ID (Indonesia)
+		IE (Ireland)
+		IL (Israel)
+		IM (Isle of Man)
+		IN (India)
+		IO (British Indian Ocean Territory)
+		IQ (Iraq)
+		IR (Iran)
+		IS (Iceland)
+		IT (Italy)
+		JE (Jersey)
+		JM (Jamaica)
+		JO (Jordan)
+		JP (Japan)
+		KE (Kenya)
+		KG (Kyrgyzstan)
+		KH (Cambodia)
+		KI (Kiribati)
+		KM (Comoros)
+		KN (St. Kitts & Nevis)
+		KP (North Korea)
+		KR (South Korea)
+		KW (Kuwait)
+		KY (Cayman Islands)
+		KZ (Kazakhstan)
+		LA (Laos)
+		LB (Lebanon)
+		LC (St. Lucia)
+		LI (Liechtenstein)
+		LK (Sri Lanka)
+		LR (Liberia)
+		LS (Lesotho)
+		LT (Lithuania)
+		LU (Luxembourg)
+		LV (Latvia)
+		LY (Libya)
+		MA (Morocco)
+		MC (Monaco)
+		MD (Moldova)
+		ME (Montenegro)
+		MF (St. Martin)
+		MG (Madagascar)
+		MH (Marshall Islands)
+		MK (North Macedonia)
+		ML (Mali)
+		MM (Myanmar (Burma))
+		MN (Mongolia)
+		MO (Macao SAR China)
+		MP (Northern Mariana Islands)
+		MQ (Martinique)
+		MR (Mauritania)
+		MS (Montserrat)
+		MT (Malta)
+		MU (Mauritius)
+		MV (Maldives)
+		MW (Malawi)
+		MX (Mexico)
+		MY (Malaysia)
+		MZ (Mozambique)
+		NA (Namibia)
+		NC (New Caledonia)
+		NE (Niger)
+		NF (Norfolk Island)
+		NG (Nigeria)
+		NI (Nicaragua)
+		NL (Netherlands)
+		NO (Norway)
+		NP (Nepal)
+		NR (Nauru)
+		NU (Niue)
+		NZ (New Zealand)
+		OM (Oman)
+		PA (Panama)
+		PE (Peru)
+		PF (French Polynesia)
+		PG (Papua New Guinea)
+		PH (Philippines)
+		PK (Pakistan)
+		PL (Poland)
+		PM (St. Pierre & Miquelon)
+		PN (Pitcairn Islands)
+		PR (Puerto Rico)
+		PS (Palestinian Territories)
+		PT (Portugal)
+		PW (Palau)
+		PY (Paraguay)
+		QA (Qatar)
+		RE (Réunion)
+		RO (Romania)
+		RS (Serbia)
+		RU (Russia)
+		RW (Rwanda)
+		SA (Saudi Arabia)
+		SB (Solomon Islands)
+		SC (Seychelles)
+		SD (Sudan)
+		SE (Sweden)
+		SG (Singapore)
+		SH (St. Helena)
+		SI (Slovenia)
+		SJ (Svalbard & Jan Mayen)
+		SK (Slovakia)
+		SL (Sierra Leone)
+		SM (San Marino)
+		SN (Senegal)
+		SO (Somalia)
+		SR (Suriname)
+		SS (South Sudan)
+		ST (São Tomé & Príncipe)
+		SV (El Salvador)
+		SX (Sint Maarten)
+		SY (Syria)
+		SZ (Eswatini)
+		TC (Turks & Caicos Islands)
+		TD (Chad)
+		TF (French Southern Territories)
+		TG (Togo)
+		TH (Thailand)
+		TJ (Tajikistan)
+		TK (Tokelau)
+		TL (Timor-Leste)
+		TM (Turkmenistan)
+		TN (Tunisia)
+		TO (Tonga)
+		TR (Turkey)
+		TT (Trinidad & Tobago)
+		TV (Tuvalu)
+		TW (Taiwan)
+		TZ (Tanzania)
+		UA (Ukraine)
+		UG (Uganda)
+		UM (U.S. Outlying Islands)
+		US (United States)
+		UY (Uruguay)
+		UZ (Uzbekistan)
+		VA (Vatican City)
+		VC (St. Vincent & Grenadines)
+		VE (Venezuela)
+		VG (British Virgin Islands)
+		VI (U.S. Virgin Islands)
+		VN (Vietnam)
+		VU (Vanuatu)
+		WF (Wallis & Futuna)
+		WS (Samoa)
+		YE (Yemen)
+		YT (Mayotte)
+		ZA (South Africa)
+		ZM (Zambia)
+		ZW (Zimbabwe)
+	Type: kotlin.String
+	
+	Name: MCC+MNC network operator code
+	Description: The 5 or 6 digits MCC+MNC (Mobile Country Code + Mobile Network Code) of the network operator.
+	Required: false
+	
+	Type: kotlin.Int
+	
+	Name: Network operator name
+	Description: The full name of the network operator.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: SIM ISO country code
+	Description: ISO-3166-1 alpha-2 country code equivalent for the SIM provider's country code.
+	Required: false
+	
+	Possible values:
+		AD (Andorra)
+		AE (United Arab Emirates)
+		AF (Afghanistan)
+		AG (Antigua & Barbuda)
+		AI (Anguilla)
+		AL (Albania)
+		AM (Armenia)
+		AO (Angola)
+		AQ (Antarctica)
+		AR (Argentina)
+		AS (American Samoa)
+		AT (Austria)
+		AU (Australia)
+		AW (Aruba)
+		AX (Åland Islands)
+		AZ (Azerbaijan)
+		BA (Bosnia & Herzegovina)
+		BB (Barbados)
+		BD (Bangladesh)
+		BE (Belgium)
+		BF (Burkina Faso)
+		BG (Bulgaria)
+		BH (Bahrain)
+		BI (Burundi)
+		BJ (Benin)
+		BL (St. Barthélemy)
+		BM (Bermuda)
+		BN (Brunei)
+		BO (Bolivia)
+		BQ (Caribbean Netherlands)
+		BR (Brazil)
+		BS (Bahamas)
+		BT (Bhutan)
+		BV (Bouvet Island)
+		BW (Botswana)
+		BY (Belarus)
+		BZ (Belize)
+		CA (Canada)
+		CC (Cocos (Keeling) Islands)
+		CD (Congo - Kinshasa)
+		CF (Central African Republic)
+		CG (Congo - Brazzaville)
+		CH (Switzerland)
+		CI (Côte d’Ivoire)
+		CK (Cook Islands)
+		CL (Chile)
+		CM (Cameroon)
+		CN (China)
+		CO (Colombia)
+		CR (Costa Rica)
+		CU (Cuba)
+		CV (Cape Verde)
+		CW (Curaçao)
+		CX (Christmas Island)
+		CY (Cyprus)
+		CZ (Czechia)
+		DE (Germany)
+		DJ (Djibouti)
+		DK (Denmark)
+		DM (Dominica)
+		DO (Dominican Republic)
+		DZ (Algeria)
+		EC (Ecuador)
+		EE (Estonia)
+		EG (Egypt)
+		EH (Western Sahara)
+		ER (Eritrea)
+		ES (Spain)
+		ET (Ethiopia)
+		FI (Finland)
+		FJ (Fiji)
+		FK (Falkland Islands)
+		FM (Micronesia)
+		FO (Faroe Islands)
+		FR (France)
+		GA (Gabon)
+		GB (United Kingdom)
+		GD (Grenada)
+		GE (Georgia)
+		GF (French Guiana)
+		GG (Guernsey)
+		GH (Ghana)
+		GI (Gibraltar)
+		GL (Greenland)
+		GM (Gambia)
+		GN (Guinea)
+		GP (Guadeloupe)
+		GQ (Equatorial Guinea)
+		GR (Greece)
+		GS (South Georgia & South Sandwich Islands)
+		GT (Guatemala)
+		GU (Guam)
+		GW (Guinea-Bissau)
+		GY (Guyana)
+		HK (Hong Kong SAR China)
+		HM (Heard & McDonald Islands)
+		HN (Honduras)
+		HR (Croatia)
+		HT (Haiti)
+		HU (Hungary)
+		ID (Indonesia)
+		IE (Ireland)
+		IL (Israel)
+		IM (Isle of Man)
+		IN (India)
+		IO (British Indian Ocean Territory)
+		IQ (Iraq)
+		IR (Iran)
+		IS (Iceland)
+		IT (Italy)
+		JE (Jersey)
+		JM (Jamaica)
+		JO (Jordan)
+		JP (Japan)
+		KE (Kenya)
+		KG (Kyrgyzstan)
+		KH (Cambodia)
+		KI (Kiribati)
+		KM (Comoros)
+		KN (St. Kitts & Nevis)
+		KP (North Korea)
+		KR (South Korea)
+		KW (Kuwait)
+		KY (Cayman Islands)
+		KZ (Kazakhstan)
+		LA (Laos)
+		LB (Lebanon)
+		LC (St. Lucia)
+		LI (Liechtenstein)
+		LK (Sri Lanka)
+		LR (Liberia)
+		LS (Lesotho)
+		LT (Lithuania)
+		LU (Luxembourg)
+		LV (Latvia)
+		LY (Libya)
+		MA (Morocco)
+		MC (Monaco)
+		MD (Moldova)
+		ME (Montenegro)
+		MF (St. Martin)
+		MG (Madagascar)
+		MH (Marshall Islands)
+		MK (North Macedonia)
+		ML (Mali)
+		MM (Myanmar (Burma))
+		MN (Mongolia)
+		MO (Macao SAR China)
+		MP (Northern Mariana Islands)
+		MQ (Martinique)
+		MR (Mauritania)
+		MS (Montserrat)
+		MT (Malta)
+		MU (Mauritius)
+		MV (Maldives)
+		MW (Malawi)
+		MX (Mexico)
+		MY (Malaysia)
+		MZ (Mozambique)
+		NA (Namibia)
+		NC (New Caledonia)
+		NE (Niger)
+		NF (Norfolk Island)
+		NG (Nigeria)
+		NI (Nicaragua)
+		NL (Netherlands)
+		NO (Norway)
+		NP (Nepal)
+		NR (Nauru)
+		NU (Niue)
+		NZ (New Zealand)
+		OM (Oman)
+		PA (Panama)
+		PE (Peru)
+		PF (French Polynesia)
+		PG (Papua New Guinea)
+		PH (Philippines)
+		PK (Pakistan)
+		PL (Poland)
+		PM (St. Pierre & Miquelon)
+		PN (Pitcairn Islands)
+		PR (Puerto Rico)
+		PS (Palestinian Territories)
+		PT (Portugal)
+		PW (Palau)
+		PY (Paraguay)
+		QA (Qatar)
+		RE (Réunion)
+		RO (Romania)
+		RS (Serbia)
+		RU (Russia)
+		RW (Rwanda)
+		SA (Saudi Arabia)
+		SB (Solomon Islands)
+		SC (Seychelles)
+		SD (Sudan)
+		SE (Sweden)
+		SG (Singapore)
+		SH (St. Helena)
+		SI (Slovenia)
+		SJ (Svalbard & Jan Mayen)
+		SK (Slovakia)
+		SL (Sierra Leone)
+		SM (San Marino)
+		SN (Senegal)
+		SO (Somalia)
+		SR (Suriname)
+		SS (South Sudan)
+		ST (São Tomé & Príncipe)
+		SV (El Salvador)
+		SX (Sint Maarten)
+		SY (Syria)
+		SZ (Eswatini)
+		TC (Turks & Caicos Islands)
+		TD (Chad)
+		TF (French Southern Territories)
+		TG (Togo)
+		TH (Thailand)
+		TJ (Tajikistan)
+		TK (Tokelau)
+		TL (Timor-Leste)
+		TM (Turkmenistan)
+		TN (Tunisia)
+		TO (Tonga)
+		TR (Turkey)
+		TT (Trinidad & Tobago)
+		TV (Tuvalu)
+		TW (Taiwan)
+		TZ (Tanzania)
+		UA (Ukraine)
+		UG (Uganda)
+		UM (U.S. Outlying Islands)
+		US (United States)
+		UY (Uruguay)
+		UZ (Uzbekistan)
+		VA (Vatican City)
+		VC (St. Vincent & Grenadines)
+		VE (Venezuela)
+		VG (British Virgin Islands)
+		VI (U.S. Virgin Islands)
+		VN (Vietnam)
+		VU (Vanuatu)
+		WF (Wallis & Futuna)
+		WS (Samoa)
+		YE (Yemen)
+		YT (Mayotte)
+		ZA (South Africa)
+		ZM (Zambia)
+		ZW (Zimbabwe)
+	Type: kotlin.String
+	
+	Name: MCC+MNC SIM operator code
+	Description: The 5 or 6 digits MCC+MNC (Mobile Country Code + Mobile Network Code) of the SIM operator.
+	Required: false
+	
+	Type: kotlin.Int
+	
+	Name: SIM operator name
+	Description: The full name of the SIM operator.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: IMEI value
+	Description: 15-digit IMEI to spoof, blank to skip, or 'random'.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: MEID value
+	Description: 14-char hex MEID to spoof, blank to skip, or 'random'.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: IMSI (Subscriber ID)
+	Description: 15-digit IMSI to spoof, blank to skip, or 'random'.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: ICCID (SIM Serial)
+	Description: 19-digit ICCID to spoof, blank to skip, or 'random'.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Phone number
+	Description: Phone number to spoof, blank to skip, or 'random'.
+	Required: false
+	
+	Type: kotlin.String
+
+Name: Spoof Wi-Fi connection
+Description: Spoofs an existing Wi-Fi connection.
+Enabled: false
+
+Name: Custom network security
+Description: Allows trusting custom certificate authorities for a specific domain.
+Enabled: false
+Options:
+	Name: Target domains
+	Description: List of domains to which the custom trust configuration will be applied (one domain per entry).
+	Required: true
+	Default: [example.com]
+	Type: kotlin.collections.List<kotlin.String>
+	
+	Name: Include subdomains
+	Description: Applies the configuration to all subdomains of the target domains.
+	Required: true
+	Default: false
+	Type: kotlin.Boolean
+	
+	Name: Custom CA file paths
+	Description: List of paths to files in PEM or DER format (one file path per entry).
+	
+	Makes an app trust the provided custom certificate authorities (CAs),
+	for the specified domains, and if the option "Include Subdomains" is enabled then also the subdomains.
+	
+	
+	CA files will be bundled in res/raw/ of resulting APK
+	Required: false
+	
+	Type: kotlin.collections.List<kotlin.String>
+	
+	Name: Trust user added CAs
+	Description: Makes an app trust certificates from the Android user store for the specified domains, and if the option "Include Subdomains" is enabled then also the subdomains.
+	Required: true
+	Default: false
+	Type: kotlin.Boolean
+	
+	Name: Trust system CAs
+	Description: Makes an app trust certificates from the Android system store for the specified domains, and and if the option "Include Subdomains" is enabled then also the subdomains.
+	Required: true
+	Default: true
+	Type: kotlin.Boolean
+	
+	Name: Allow cleartext traffic (HTTP)
+	Description: Allows unencrypted HTTP traffic for the specified domains, and if "Include Subdomains" is enabled then also the subdomains.
+	Required: true
+	Default: false
+	Type: kotlin.Boolean
+	
+	Name: Override certificate pinning
+	Description: Overrides certificate pinning for the specified domains and their subdomains if the option "Include Subdomains" is enabled to allow inspecting app traffic via a proxy.
+	Required: true
+	Default: false
+	Type: kotlin.Boolean
+
+Name: Enable Android debugging
+Description: Enables Android debugging capabilities. This can slow down the app.
+Enabled: false
+
+Name: Export internal data documents provider
+Description: Exports a documents provider that grants access to the internal data directory of this app to file managers and other apps that support the Storage Access Framework.
+Enabled: false
+
+Name: Hex
+Description: Replaces a hexadecimal patterns of bytes of files in an APK.
+Enabled: false
+Options:
+	Name: Replacements
+	Description: Hexadecimal patterns to search for and replace with another in a target file.
+	
+	A pattern is a sequence of case insensitive strings, each representing hexadecimal bytes, separated by spaces.
+	An example pattern is 'aa 01 02 FF'.
+	
+	Every pattern must be followed by a pipe ('|'), the replacement pattern,
+	another pipe ('|'), and the path to the file to make the changes in relative to the APK root. 
+	The replacement pattern must be shorter or equal in length to the pattern.
+	
+	Full example of a valid replacement:
+	'01 02 aa FF|03 04|path/to/file'
+	Required: true
+	
+	Type: kotlin.collections.List<kotlin.String>
+
+Name: Predictive back gesture
+Description: Enables the predictive back gesture introduced on Android 13.
+Enabled: false
+
+Name: Override certificate pinning
+Description: Overrides certificate pinning, allowing to inspect traffic via a proxy.
+Enabled: false
+
+Name: Change package name
+Description: Appends ".revanced" to the package name by default. Changing the package name of the app can lead to unexpected issues.
+Enabled: false
+Options:
+	Name: Package name
+	Description: The name of the package to rename the app to.
+	Required: true
+	Default: Default
+	Possible values:
+		Default (Default)
+	Type: kotlin.String
+	
+	Name: Update permissions
+	Description: Update compatibility receiver permissions. Enabling this can fix installation errors, but this can also break features in certain apps.
+	Required: false
+	Default: false
+	Type: kotlin.Boolean
+	
+	Name: Update providers
+	Description: Update provider names declared by the app. Enabling this can fix installation errors, but this can also break features in certain apps.
+	Required: false
+	Default: false
+	Type: kotlin.Boolean
+
+Name: Disable Play Integrity
+Description: Prevents apps from using Play Integrity by pretending it is not available.
+Enabled: false
+
+Name: Spoof Play Age Signals
+Description: Spoofs Google Play data about the user's age and verification status.
+Enabled: false
+Options:
+	Name: Lower age bound
+	Description: A positive integer.
+	Required: false
+	Default: 18
+	Type: kotlin.Int
+	
+	Name: Upper age bound
+	Description: A positive integer. Must be greater than the lower age bound.
+	Required: false
+	Default: 2147483647
+	Type: kotlin.Int
+	
+	Name: User status
+	Description: An integer representing the user status.
+	Required: false
+	Default: 0
+	Possible values:
+		5 (DECLARED)
+		0 (VERIFIED)
+		1 (SUPERVISED)
+		2 (SUPERVISED_APPROVAL_PENDING)
+		3 (SUPERVISED_APPROVAL_DENIED)
+		4 (UNKNOWN)
+	Type: kotlin.Int
+
+Name: Remove screen capture restriction
+Description: Removes the restriction of capturing audio from apps that normally wouldn't allow it.
+Enabled: false
+
+Name: Prevent screenshot detection
+Description: Removes the registration of all screen capture callbacks. This prevents the app from detecting screenshots.
+Enabled: false
+
+Name: Remove screenshot restriction
+Description: Removes the restriction of taking screenshots in apps that normally wouldn't allow it.
+Enabled: false
+
+Name: Remove share targets
+Description: Removes share targets like directly sharing to a frequent contact.
+Enabled: false
+
+Name: Enable ROM signature spoofing
+Description: Spoofs the signature via the manifest meta-data "fake-signature". This patch only works with ROMs that support signature spoofing.
+Enabled: false
+Options:
+	Name: Signature or APK file path
+	Description: The hex-encoded signature or path to an APK file with the desired signature.
+	Required: true
+	
+	Type: kotlin.String
+
+Name: Spoof keystore security level
+Description: Forces apps to see Keymaster and Attestation security levels as 'StrongBox' (Level 2).
+Enabled: false
+
+Name: Spoof root of trust
+Description: Spoofs device integrity states (Locked Bootloader, Verified OS) for apps that perform local certificate attestation.
+Enabled: false
+
+Name: Set target SDK version 34
+Description: Changes the target SDK to version 34 (Android 14). For devices running Android 15+, this will disable edge-to-edge display.
+Enabled: false
+
+Name: Change version code
+Description: Changes the version code of the app. This will turn off app store updates and allows downgrading an existing app install to an older app version.
+Enabled: false
+Options:
+	Name: Version code
+	Description: The version code to use. Using the highest value turns off app store updates and allows downgrading an existing app install to an older app version.
+	Required: true
+	Default: 2147483647
+	Possible values:
+		1 (Lowest)
+		2147483647 (Highest)
+	Type: kotlin.Int
+
+Name: Disable Pairip license check
+Description: Disables Play Integrity API (Pairip) client-side license check.
+Enabled: false
+
+Name: Disable Sentry telemetry
+Description: Disables Sentry telemetry. See https://sentry.io/for/android/ for more information.
+Enabled: false
+
+Name: Hide ads
+Description: Adds options to remove general ads.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Video ads
+Description: Adds an option to remove ads in the video player.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Copy video URL
+Description: Adds options to display buttons in the video player to copy video URLs.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Remove viewer discretion dialog
+Description: Adds an option to remove the dialog that appears when opening a video that has been age-restricted by accepting it automatically. This does not bypass the age restriction.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Add more double tap to seek length options
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Disable double tap actions
+Description: Adds an option to disable player double tap gestures.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Downloads
+Description: Adds support to download videos with an external downloader app using the in-app download button or a video player action button.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Disable haptic feedback
+Description: Adds an option to disable haptic feedback in the player for various actions.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Seekbar
+Description: Adds options to disable precise seeking when swiping up on the seekbar, slide to seek instead of playing at 2x speed when pressing and holding, tapping the player seekbar to seek, and hiding the video player seekbar.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Swipe controls
+Description: Adds options to enable and configure volume and brightness swipe controls.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Disable auto captions
+Description: Adds an option to disable captions from being automatically enabled.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Custom branding
+Description: Adds options to change the app icon and app name. Branding cannot be changed for mounted (root) installations.
+Enabled: true
+Options:
+	Name: App name
+	Description: Custom app name.
+	Required: false
+	
+	Type: kotlin.String
+	
+	Name: Custom icon
+	Description: Folder with images to use as a custom icon.
+	
+	The folder must contain one or more of the following folders, depending on the DPI of the device:
+	- mipmap-mdpi
+	- mipmap-hdpi
+	- mipmap-xhdpi
+	- mipmap-xxhdpi
+	- mipmap-xxxhdpi
+	
+	Each of the folders must contain all of the following files:
+	revanced_adaptive_background_custom.png
+	revanced_adaptive_foreground_custom.png
+	
+	The image dimensions must be as follows:
+	- mipmap-mdpi: 108x108 px
+	- mipmap-hdpi: 162x162 px
+	- mipmap-xhdpi: 216x216 px
+	- mipmap-xxhdpi: 324x324 px
+	- mipmap-xxxhdpi: 432x432 px
+	
+	Optionally, the path contains a 'drawable' folder with any of the monochrome icon files:
+	revanced_adaptive_monochrome_custom.xml
+	revanced_notification_icon_custom.xml
+	Required: false
+	
+	Type: kotlin.String
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Change header
+Description: Adds an option to change the header logo in the top left corner of the app.
+Enabled: true
+Options:
+	Name: Custom header logo
+	Description: Folder with images to use as a custom header logo.
+	
+	The folder must contain one or more of the following folders, depending on the DPI of the device:
+	- drawable-hdpi
+	- drawable-xhdpi
+	- drawable-xxhdpi
+	- drawable-xxxhdpi
+	
+	Each of the folders must contain all of the following files:
+	revanced_header_custom_light.png
+	revanced_header_custom_dark.png 
+	
+	The image dimensions must be as follows:
+	- drawable-hdpi: 194x72 px
+	- drawable-xhdpi: 258x96 px
+	- drawable-xxhdpi: 387x144 px
+	- drawable-xxxhdpi: 512x192 px
+	Required: false
+	
+	Type: kotlin.String
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide video action buttons
+Description: Adds options to hide action buttons (such as the Download button) under videos. Patching version 20.21.37 or lower can hide more player button types.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Navigation bar
+Description: Adds options to hide and change the bottom navigation bar (such as the Shorts button)  and the upper navigation toolbar. Patching version 20.21.37 and lower also adds a setting to use a wide searchbar.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide player overlay buttons
+Description: Adds options to hide the player Cast, Autoplay, Captions, Previous & Next buttons, and the player control buttons background.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Change form factor
+Description: Adds an option to change the UI appearance to a phone, tablet, or automotive device.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide autoplay preview
+Description: Adds an option to hide the autoplay preview at the end of videos.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide end screen cards
+Description: Adds an option to hide suggested video cards at the end of videos.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide end screen suggested video
+Description: Adds an option to hide the suggested video at the end of videos.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Disable fullscreen ambient mode
+Description: Adds an option to disable the ambient mode when in fullscreen.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide layout components
+Description: Adds options to hide general layout components.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide info cards
+Description: Adds an option to hide info cards that creators add in the video player.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide player flyout menu items
+Description: Adds options to hide menu items that appear when pressing the gear icon in the video player.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Disable player popup panels
+Description: Adds an option to disable panels (such as live chat) from opening automatically.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide related video overlay
+Description: Adds an option to hide the related video overlay shown when swiping up in fullscreen.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Disable rolling number animations
+Description: Adds an option to disable rolling number animations of video view count, user likes, and upload time.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide Shorts components
+Description: Adds options to hide components related to Shorts. Patching version 20.21.37 or lower can hide more Shorts player button types.
+Enabled: true
+Options:
+	Name: Hide Shorts app shortcut
+	Description: Permanently hides the shortcut to open Shorts when long pressing the app icon in your launcher.
+	Required: false
+	Default: false
+	Type: kotlin.Boolean
+	
+	Name: Hide Shorts widget
+	Description: Permanently hides the launcher widget Shorts button.
+	Required: false
+	Default: false
+	Type: kotlin.Boolean
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Disable sign in to TV popup
+Description: Adds an option to disable the popup asking to sign into a TV on the same local network.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Hide timestamp
+Description: Adds an option to hide the timestamp in the bottom left of the video player.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Miniplayer
+Description: Adds options to change the in-app minimized player.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Exit fullscreen
+Description: Adds options to automatically exit fullscreen mode when a video reaches the end.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Open videos fullscreen
+Description: Adds an option to open videos in full screen portrait mode.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		19.47.53
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Custom player overlay opacity
+Description: Adds an option to change the opacity of the video player background when player controls are visible.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Return YouTube Dislike
+Description: Adds an option to show the dislike count of videos with Return YouTube Dislike.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Shorts autoplay
+Description: Adds options to automatically play the next Short.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Dim Shorts overlay
+Description: Adds an option to reduce the brightness of the Shorts overlay to prevent OLED burn-in.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Open Shorts in regular player
+Description: Adds options to open Shorts in the regular video player.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: SponsorBlock
+Description: Adds options to enable and configure SponsorBlock, which can skip undesired video segments such as sponsored content.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Spoof app version
+Description: Adds an option to trick YouTube into thinking you are running an older version of the app. This can be used to restore old UI elements and features.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Change start page
+Description: Adds an option to set which page the app opens in instead of the homepage.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Disable resuming Shorts on startup
+Description: Adds an option to disable the Shorts player from resuming on app startup when Shorts were last being watched.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Theme
+Description: Adds options for theming and applies a custom background theme (dark background theme defaults to pure black).
+Enabled: true
+Options:
+	Name: Dark theme background color
+	Description: Can be a hex color (#RRGGBB) or a color resource reference.
+	Required: false
+	Default: @android:color/black
+	Possible values:
+		@android:color/black (Pure black)
+		@android:color/system_neutral1_900 (Material You)
+		#212121 (Classic (old YouTube))
+		#181825 (Catppuccin (Mocha))
+		#290025 (Dark pink)
+		#001029 (Dark blue)
+		#002905 (Dark green)
+		#282900 (Dark yellow)
+		#291800 (Dark orange)
+		#290000 (Dark red)
+	Type: kotlin.String
+	
+	Name: Light theme background color
+	Description: Can be a hex color (#RRGGBB) or a color resource reference.
+	Required: false
+	Default: @android:color/white
+	Possible values:
+		@android:color/white (White)
+		@android:color/system_neutral1_50 (Material You)
+		#E6E9EF (Catppuccin (Latte))
+		#FCCFF3 (Light pink)
+		#D1E0FF (Light blue)
+		#CCFFCC (Light green)
+		#FDFFCC (Light yellow)
+		#FFE6CC (Light orange)
+		#FFD6D6 (Light red)
+	Type: kotlin.String
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Alternative thumbnails
+Description: Adds options to replace video thumbnails using the DeArrow API or image captures from the video.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Bypass image region restrictions
+Description: Adds an option to use a different host for user avatar and channel images and can fix missing images that are blocked in some countries.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Announcements
+Description: Adds an option to show announcements from ReVanced on app startup.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Pause on audio interrupt
+Description: Adds an option to pause playback instead of lowering volume when other audio plays.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Remove background playback restrictions
+Description: Removes restrictions on background playback, including playing kids videos in the background.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Enable debugging
+Description: Adds options for debugging and exporting ReVanced logs to the clipboard.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Spoof device dimensions
+Description: Adds an option to spoof the device dimensions which can unlock higher video qualities.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Check watch history domain name resolution
+Description: Checks if the device DNS server is preventing user watch history from being saved.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: GmsCore support
+Description: Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services.
+Enabled: true
+Options:
+	Name: GmsCore vendor group ID
+	Description: The vendor's group ID for GmsCore.
+	Required: true
+	Default: app.revanced
+	Possible values:
+		app.revanced (ReVanced)
+	Type: kotlin.String
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Bypass URL redirects
+Description: Adds an option to bypass URL redirects and open the original URL directly.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Open links externally
+Description: Adds an option to always open links in your browser instead of the in-app browser.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Loop video
+Description: Adds an option to loop videos and display loop video button in the video player.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Sanitize sharing links
+Description: Removes the tracking query parameters from shared links.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Spoof video streams
+Description: Adds options to spoof the client video streams to fix playback.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Force original audio
+Description: Adds an option to always use the original audio track.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Disable video codecs
+Description: Adds options to disable HDR and VP9 codecs.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Video quality
+Description: Adds options to set default video qualities and always use the advanced video quality menu.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45
+
+Name: Playback speed
+Description: Adds options to customize available playback speeds, set a default playback speed, and show a speed dialog button in the video player.
+Enabled: true
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+		20.21.37
+		20.26.46
+		20.31.42
+		20.37.48
+		20.40.45 
