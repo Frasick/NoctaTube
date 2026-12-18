@@ -11,15 +11,15 @@ jobs:
         run: |
           set -euo pipefail
           curl -fL --retry 3 -o apk.apk https://github.com/Frasick/NoctaTube/releases/latest/download/NoctaTube-20.26.46.apk
-          ls -lh apk.apk
-          echo '--- icon entries ---'
-          unzip -l apk.apk | grep -E 'revanced_launcher_custom|revanced_adaptive_(background|foreground)_custom' | head -20 || true
-          echo '--- check environment in resources ---'
-          unzip -p apk.apk resources.arsc > res.arsc
-          strings -a res.arsc | grep -i -E 'check_environment|environment' | head -20 || true
-          echo '--- YouTube / NoctaTube in resources (first 30) ---'
-          strings -a res.arsc | grep -E 'YouTube|NoctaTube' | sort -u | head -30 || true
-          echo '--- dex check env class ---'
-          unzip -p apk.apk 'classes*.dex' | strings -a | grep -i 'CheckEnvironmentPatch' | sort -u | head -10 || true
-          echo '--- header logo resources ---'
-          unzip -p apk.apk resources.arsc | strings -a | grep -i -E 'yt_logo|youtube_logo|logo_header|header_logo|yt_header' | sort -u | head -30 || true
+          unzip -o -q apk.apk 'classes*.dex' -d dex
+          ls -lh dex
+          DEXDUMP=$(ls -1 $ANDROID_HOME/build-tools/*/dexdump 2>/dev/null | tail -1 || true)
+          echo dexdump=$DEXDUMP
+          for f in dex/classes*.dex; do
+            echo dumping $f
+            $DEXDUMP -d $f > $f.txt 2>/dev/null || true
+          done
+          echo '--- files containing CheckEnvironmentPatch ---'
+          grep -l 'CheckEnvironmentPatch' dex/*.txt || true
+          echo '--- hook references ---'
+          grep -n -B8 -A12 'CheckEnvironmentPatch;->check' dex/*.txt | head -80 || true
