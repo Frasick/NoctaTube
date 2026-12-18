@@ -13,7 +13,7 @@ jobs:
           unzip -p patches.rvp classes.dex > rvp.dex
           DEXDUMP=$(ls -1 $ANDROID_HOME/build-tools/*/dexdump | tail -1)
           $DEXDUMP -d rvp.dex > dump.txt
-          echo '--- references to getCheckEnvironmentPatch ---'
-          grep -n 'CheckEnvironmentPatchKt' dump.txt | grep -v 'Class descriptor\|#0\|#1\|#2' | head -60 || true
-          echo '--- youtube CheckEnvironmentPatchKt class code ---'
-          awk '/Class descriptor  : .*youtube\/misc\/check\/CheckEnvironmentPatchKt/{f=1} f{print} f&&/^  source_file_idx/{exit}' dump.txt | head -160 || true
+          echo '--- refs to youtube CheckEnvironmentPatch ---'
+          grep -n 'youtube/misc/check/CheckEnvironmentPatchKt' dump.txt | grep -v 'Class descriptor' | head -40 || true
+          echo '--- context of getCheckEnvironmentPatch callers ---'
+          grep -n -B30 -A5 'youtube/misc/check/CheckEnvironmentPatchKt;.getCheckEnvironmentPatch' dump.txt | head -200 || true
