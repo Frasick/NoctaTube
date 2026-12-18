@@ -46,19 +46,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Prepare signing keystore
-        run: |
-          set -euo pipefail
-          mkdir -p keystore
-          if [ ! -f keystore/noctatube.keystore ]; then
-            keytool -genkeypair -v -keystore keystore/noctatube.keystore -storepass noctatube -keypass noctatube -alias NoctaTube -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NoctaTube, OU=NoctaTube, O=NoctaTube, L=Moscow, C=RU" || true
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add keystore/noctatube.keystore
-            git commit -m "Add NoctaTube signing keystore" || true
-            git push || true
-          fi
-          ls -la keystore
+      - name: Prepare keystore directory
+        run: mkdir -p keystore
 
       - name: Download tools
         env:
@@ -168,7 +157,7 @@ jobs:
           if [ -n "${ICON_DIR}" ]; then
             ARGS+=(-O"Custom icon=${ICON_DIR}")
           fi
-          ARGS+=(--keystore keystore/noctatube.keystore --keystore-password noctatube --keystore-entry-alias NoctaTube --keystore-entry-password noctatube --signer NoctaTube)
+          ARGS+=(--keystore keystore/noctatube.keystore --signer NoctaTube)
           ARGS+=(-o "dist/${APP_NAME}-${YT_VERSION}.apk")
           echo "Patching with args:"
           printf '%q ' java -jar revanced-cli.jar patch "${ARGS[@]}" work/base.apk
@@ -176,6 +165,20 @@ jobs:
           java -jar revanced-cli.jar patch "${ARGS[@]}" work/base.apk > work/patch.log 2>&1 || { tail -n 120 work/patch.log; exit 1; }
           tail -n 60 work/patch.log
           ls -lh dist/
+
+      - name: Save signing keystore
+        run: |
+          set -euo pipefail
+          if [ -f keystore/noctatube.keystore ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add keystore/noctatube.keystore
+            if ! git diff --cached --quiet; then
+              git commit -m "Save NoctaTube signing keystore"
+              git push || true
+            fi
+          fi
+          ls -la keystore
 
       - name: Set release metadata
         id: meta
