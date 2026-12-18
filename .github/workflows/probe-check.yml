@@ -16,4 +16,4 @@ jobs:
           curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
           curl -fL --retry 3 -o patches.rvp https://api.revanced.app/v5/patches.rvp
           java -jar revanced-cli.jar list-patches -bp patches.rvp --filter-package-name com.google.android.youtube > patches.txt
-          grep -n -i -B3 -A8 -E 'check|environment|patched' patches.txt || true
+          grep '^Name:' patches.txt
