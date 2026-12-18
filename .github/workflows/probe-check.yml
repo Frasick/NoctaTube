@@ -17,4 +17,7 @@ jobs:
           curl -fL --retry 3 -o patches.rvp https://api.revanced.app/v5/patches.rvp
           java -jar revanced-cli.jar list-patches -bp patches.rvp --options --packages --versions --index --filter-package-name com.google.android.youtube > patches.txt
           wc -l patches.txt
-          grep -n -i -B3 -A8 -E 'environment|patched by|checks, if' patches.txt || true
+          echo '--- first 60 lines ---'
+          head -60 patches.txt
+          echo '--- check matches ---'
+          grep -n -i -E 'environment|check|patched' patches.txt | head -80 || true
