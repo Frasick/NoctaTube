@@ -1,0 +1,22 @@
+name: Test WF
+on:
+  workflow_dispatch:
+    inputs:
+      youtube_version:
+        description: 'YouTube version (test)'
+        required: false
+        default: '20.26.46'
+      apk_url:
+        description: 'Direct URL (optional)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test if
+        if: ${{ inputs.apk_url != '' }}
+        run: echo "ok"
+      - run: echo hi
