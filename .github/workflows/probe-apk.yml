@@ -21,5 +21,9 @@ jobs:
           done
           echo '--- files containing CheckEnvironmentPatch ---'
           grep -l 'CheckEnvironmentPatch' dex/*.txt || true
-          echo '--- hook references ---'
-          grep -n -B8 -A12 'CheckEnvironmentPatch;->check' dex/*.txt | head -80 || true
+          echo '--- CheckEnvironmentPatch method refs ---'
+          grep -n 'CheckEnvironmentPatch;' dex/*.txt | head -40 || true
+          echo '--- hook context ---'
+          grep -n -B20 -A10 'CheckEnvironmentPatch;\.check' dex/*.txt | head -140 || true
+          echo '--- check string occurrences per dex (string table only) ---'
+          grep -c 'CheckEnvironmentPatch;' dex/*.txt || true
