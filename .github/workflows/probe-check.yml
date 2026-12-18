@@ -14,11 +14,11 @@ jobs:
       - name: Probe
         run: |
           curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
-          echo '--- jar classes ---'
-          unzip -Z1 revanced-cli.jar | grep -i -E 'cli/command|patch' | head -80
-          echo '--- PatchCommand javap ---'
-          CP=$(unzip -Z1 revanced-cli.jar | grep -i 'cli/command/PatchCommand.class' | head -1 | sed 's#/#.#g;s#.class$##')
-          echo CP=$CP
-          javap -classpath revanced-cli.jar -p "$CP" 2>&1 | head -120 || true
-          echo '--- strings in PatchCommand ---'
-          unzip -p revanced-cli.jar "$(unzip -Z1 revanced-cli.jar | grep -i 'cli/command/PatchCommand.class' | head -1)" | strings -a | head -100 || true
+          javap -classpath revanced-cli.jar -c -p app.revanced.cli.command.PatchCommand > pc.txt
+          echo '--- filterPatchSelection ---'
+          awk '/filterPatchSelection\(/{flag=1} flag{print} /^$/{if(flag){c++; if(c>0 && flag) {flag=0}}}' pc.txt | head -220
+          echo '--- call section mentioning disable ---'
+          grep -n -i -E 'disable|Selection|index|name' pc.txt | head -60
+          echo '--- DisableSelection classes ---'
+          javap -classpath revanced-cli.jar -c -p 'app.revanced.cli.command.PatchCommand$Selection$DisableSelection' 2>&1 | head -120 || true
+          javap -classpath revanced-cli.jar -c -p 'app.revanced.cli.command.PatchCommand$Selection$DisableSelection$DisableSelector' 2>&1 | head -160 || true
