@@ -224,20 +224,38 @@ jobs:
           ls -lh work/base.apk work/base-branded.apk
           mv work/base-branded.apk work/base.apk
 
-      - name: Neutralize ReVanced environment check
+      - name: Patch ReVanced bundle for NoctaTube
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import glob, os, re, shutil, subprocess, tempfile, zipfile
+          import glob, hashlib, os, re, shutil, struct, subprocess, tempfile, zipfile, zlib
 
           rvp = "patches.rvp"
           sdk = os.environ.get("ANDROID_HOME") or "/usr/local/lib/android/sdk"
           cands = sorted(glob.glob(os.path.join(sdk, "build-tools", "*", "dexdump")))
           dexdump = cands[-1] if cands else shutil.which("dexdump")
           if not dexdump:
-              raise SystemExit("ERROR: dexdump not found to neutralize ReVanced environment check")
+              raise SystemExit("ERROR: dexdump not found to patch ReVanced bundle")
+
+          def fix_dex_header(buf):
+              buf[12:32] = hashlib.sha1(bytes(buf[32:])).digest()
+              buf[8:12] = struct.pack("<I", zlib.adler32(bytes(buf[12:])) & 0xffffffff)
+
+          def dump_dex(dex_path):
+              proc = subprocess.run([dexdump, "-d", dex_path], capture_output=True, text=True)
+              if proc.returncode != 0:
+                  raise SystemExit("ERROR: dexdump failed: " + (proc.stderr[:500] or proc.stdout[:500]))
+              return proc.stdout.splitlines()
+
+          def parse_off(line):
+              m = re.match(r"\s*([0-9a-fA-F]+):", line)
+              if not m:
+                  return None
+              return int(m.group(1), 16)
+
           tmpdir = tempfile.mkdtemp(prefix="rvp-", dir="work")
           patched = 0
+          region_patched = 0
           with zipfile.ZipFile(rvp) as zin:
               entries = [(info, zin.read(info.filename)) for info in zin.infolist()]
           out_entries = []
@@ -246,25 +264,52 @@ jobs:
                   dex_path = os.path.join(tmpdir, "classes.dex")
                   with open(dex_path, "wb") as f:
                       f.write(data)
-                  proc = subprocess.run([dexdump, "-d", dex_path], capture_output=True, text=True)
-                  if proc.returncode != 0:
-                      raise SystemExit("ERROR: dexdump failed: " + (proc.stderr[:500] or proc.stdout[:500]))
+                  lines = dump_dex(dex_path)
                   buf = bytearray(data)
-                  for line in proc.stdout.splitlines():
+                  changed = False
+                  for line in lines:
                       if "invoke-static" in line and "BaseCheckEnvironmentPatchKt" in line and "invokeCheck" in line:
-                          m = re.match(r"\s*([0-9a-fA-F]+):", line)
-                          if not m:
+                          off = parse_off(line)
+                          if off is None:
                               continue
-                          off = int(m.group(1), 16)
                           if buf[off] != 0x71:
                               raise SystemExit("ERROR: unexpected opcode at " + hex(off) + ": " + hex(buf[off]))
                           buf[off:off + 6] = b"\x00" * 6
                           patched += 1
+                          changed = True
                           print("Neutralized environment check hook at dex offset", hex(off))
-                  data = bytes(buf)
+                  if changed:
+                      fix_dex_header(buf)
+                      data = bytes(buf)
+              elif info.filename == "extensions/youtube.rve" and len(data) > 64:
+                  dex_path = os.path.join(tmpdir, "youtube.rve")
+                  with open(dex_path, "wb") as f:
+                      f.write(data)
+                  lines = dump_dex(dex_path)
+                  buf = bytearray(data)
+                  changed = False
+                  for i, line in enumerate(lines):
+                      if "sput-boolean v0," in line and "BypassImageRegionRestrictionsPatch;.BYPASS_IMAGE_REGION_RESTRICTIONS_ENABLED:Z" in line:
+                          if i == 0:
+                              raise SystemExit("ERROR: unexpected bypass bytecode layout")
+                          prev = lines[i - 1]
+                          if "move-result v0" not in prev:
+                              raise SystemExit("ERROR: unexpected bypass bytecode before sput-boolean: " + prev.strip())
+                          off = parse_off(prev)
+                          if off is None or bytes(buf[off:off + 2]) != b"\x0a\x00":
+                              raise SystemExit("ERROR: unexpected bypass move-result bytes at " + str(off))
+                          buf[off:off + 2] = b"\x12\x10"
+                          region_patched += 1
+                          changed = True
+                          print("Enabled image region restrictions bypass by default at dex offset", hex(off))
+                  if changed:
+                      fix_dex_header(buf)
+                      data = bytes(buf)
               out_entries.append((info, data))
           if patched < 1:
               raise SystemExit("ERROR: environment check hook not found in patch bundle")
+          if region_patched < 1:
+              raise SystemExit("ERROR: image region bypass code not found in youtube extension")
           tmp_rvp = rvp + ".tmp"
           with zipfile.ZipFile(tmp_rvp, "w") as zout:
               for info, data in out_entries:
@@ -277,6 +322,7 @@ jobs:
           shutil.move(tmp_rvp, rvp)
           shutil.rmtree(tmpdir, ignore_errors=True)
           print("Neutralized ReVanced environment check hooks:", patched)
+          print("Enabled image region bypass default patches:", region_patched)
           PY
 
       - name: Patch YouTube
@@ -373,7 +419,7 @@ jobs:
             - ⏭️ **SponsorBlock** — авто-пропуск спонсорских вставок, интро, аутро, самопиара
             - 👎 **Return YouTube Dislike** — возвращает дизлайки под видео
             - 🎧 **Фоновое воспроизведение** — звук продолжает играть при выключенном экране и в свёрнутом приложении
-            - 🌍 **Обход части региональных ограничений** — превью/аватарки, URL-редиректы
+            - 🌍 **Обход блокировки картинок** — аватарки и картинки сообществ через резервный домен, включён по умолчанию
             - 📡 **Spoof video streams** — альтернативные клиенты видеопотока
             - 🎨 **Фирменный стиль NoctaTube** — своя иконка (неоновая монограмма N + Play) и название
             - 🔤 **NoctaTube вместо YouTube** — надписи YouTube в интерфейсе и логотип в шапке заменены на NoctaTube
@@ -402,7 +448,7 @@ jobs:
 
             - **Android 8.0+**, сборка под **arm64-v8a**.
             - Приложение ставится как отдельное (пакет app.revanced.android.youtube) и не заменяет оригинальный YouTube.
-            - **Про РФ:** патчи убирают часть региональных ограничений (недоступные превью/аватарки, редиректы, альтернативные потоки), но замедление и блокировку YouTube на уровне оператора/провайдера APK обойти не может — для этого нужен VPN или прокси.
+            - **Про РФ:** обход блокировки картинок (аватарки и изображения сообществ) включён по умолчанию и меняет домен на yt4.ggpht.com. Превью видео (i.ytimg.com), замедление и блокировку YouTube на уровне оператора или провайдера APK обойти не может — для этого нужен VPN, ByeDPI/zapret или прокси.
             - Это неофициальная модификация. Не обновляй приложение через Google Play.
 
             ## 🛠 Сборка
