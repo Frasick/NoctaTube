@@ -16,12 +16,12 @@ jobs:
           set -euo pipefail
           curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
           curl -fL --retry 3 -o patches.rvp https://api.revanced.app/v5/patches.rvp
-          ls -lh patches.rvp
-          java -jar revanced-cli.jar list-patches -bp patches.rvp --with-versions --with-packages --with-options --filter-package-name com.google.android.youtube > patches.txt 2>&1 || java -jar revanced-cli.jar list-patches -bp patches.rvp --options --packages --versions --index --filter-package-name com.google.android.youtube > patches.txt 2>&1 || true
-          wc -l patches.txt
-          echo '--- relevant patch names ---'
-          grep -n -i -E 'region|bypass|spoof|stream|throttl|russia|ru |geo|location|redirect' patches.txt | head -120 || true
-          echo '--- options context ---'
-          grep -n -i -B6 -A14 -E 'Spoof video streams|Bypass image region|Bypass URL redirects' patches.txt | head -240 || true
-          echo '--- first 70 lines ---'
-          head -70 patches.txt
+          java -jar revanced-cli.jar list-patches -bp patches.rvp --options --packages --versions --index --filter-package-name com.google.android.youtube > patches.txt 2>&1 || true
+          echo '--- Bypass image region restrictions block ---'
+          awk '/^Name: Bypass image region restrictions/{f=1} f{print} f&&/^Name: /&&!/Bypass image region/{exit}' patches.txt | head -80
+          echo '--- Bypass URL redirects block ---'
+          awk '/^Name: Bypass URL redirects/{f=1} f{print} f&&/^Name: /&&!/Bypass URL redirects/{exit}' patches.txt | head -80
+          echo '--- Spoof video streams block ---'
+          awk '/^Name: Spoof video streams/{f=1} f{print} f&&/^Name: /&&!/Spoof video streams/{exit}' patches.txt | head -140
+          echo '--- all enabled patches ---'
+          awk '/^Name: /{n=$0} /^Enabled: true/{print n}' patches.txt | head -100
