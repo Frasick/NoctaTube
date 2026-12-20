@@ -11,21 +11,24 @@ jobs:
         run: |
           set -euo pipefail
           curl -fL --retry 3 -o patches.rvp https://api.revanced.app/v5/patches.rvp
-          echo '--- rvp entries ---'
-          unzip -Z1 patches.rvp | head -40
-          echo '--- dex entries ---'
-          unzip -Z1 patches.rvp | grep -E '\.dex$|extension' | head -40
+          echo '--- dex/extension entries ---'
+          unzip -Z1 patches.rvp | grep -E '^classes|extensions/|\.dex$' | tail -40 || true
+          echo '--- name counts ---'
+          unzip -Z1 patches.rvp | wc -l
+          echo '--- search extension classes ---'
+          unzip -Z1 patches.rvp | grep -i 'Settings.class' | head -10 || true
+          echo '--- extract dex ---'
           mkdir -p rvp
           unzip -o -q patches.rvp '*.dex' -d rvp || true
           ls -lh rvp
           DEXDUMP=$(ls -1 $ANDROID_HOME/build-tools/*/dexdump | tail -1)
           for f in rvp/*.dex; do
             echo "=== $f ==="
-            strings -a "$f" | grep -n 'revanced_bypass_image_region_restrictions' | head -5 || true
+            (strings -a "$f" | grep -n 'bypass_image_region' | head -5) || true
             $DEXDUMP -d "$f" > "$f.txt"
-            grep -n 'revanced_bypass_image_region_restrictions' "$f.txt" | head -10 || true
+            (grep -n 'bypass_image_region' "$f.txt" | head -10) || true
           done
           echo '--- context in dump ---'
-          F=$(grep -l 'revanced_bypass_image_region_restrictions' rvp/*.txt | head -1)
+          F=$(grep -l 'bypass_image_region' rvp/*.txt | head -1 || true)
           echo F=$F
-          grep -n -B25 -A35 'revanced_bypass_image_region_restrictions' "$F" | head -160 || true
+          if [ -n "$F" ]; then (grep -n -B25 -A35 'bypass_image_region' "$F" | head -160) || true; fi
