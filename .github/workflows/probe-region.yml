@@ -7,21 +7,25 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
       - name: Probe
         run: |
           set -euo pipefail
-          curl -fL --retry 3 -o revanced-cli.jar https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar
           curl -fL --retry 3 -o patches.rvp https://api.revanced.app/v5/patches.rvp
-          java -jar revanced-cli.jar list-patches -bp patches.rvp --options --packages --versions --index --filter-package-name com.google.android.youtube > patches.txt 2>&1 || true
-          echo '--- Bypass image region restrictions block ---'
-          awk '/^Name: Bypass image region restrictions/{f=1} f{print} f&&/^Name: /&&!/Bypass image region/{exit}' patches.txt | head -80
-          echo '--- Bypass URL redirects block ---'
-          awk '/^Name: Bypass URL redirects/{f=1} f{print} f&&/^Name: /&&!/Bypass URL redirects/{exit}' patches.txt | head -80
-          echo '--- Spoof video streams block ---'
-          awk '/^Name: Spoof video streams/{f=1} f{print} f&&/^Name: /&&!/Spoof video streams/{exit}' patches.txt | head -140
-          echo '--- all enabled patches ---'
-          awk '/^Name: /{n=$0} /^Enabled: true/{print n}' patches.txt | head -100
+          echo '--- rvp entries ---'
+          unzip -Z1 patches.rvp | head -40
+          echo '--- dex entries ---'
+          unzip -Z1 patches.rvp | grep -E '\.dex$|extension' | head -40
+          mkdir -p rvp
+          unzip -o -q patches.rvp '*.dex' -d rvp || true
+          ls -lh rvp
+          DEXDUMP=$(ls -1 $ANDROID_HOME/build-tools/*/dexdump | tail -1)
+          for f in rvp/*.dex; do
+            echo "=== $f ==="
+            strings -a "$f" | grep -n 'revanced_bypass_image_region_restrictions' | head -5 || true
+            $DEXDUMP -d "$f" > "$f.txt"
+            grep -n 'revanced_bypass_image_region_restrictions' "$f.txt" | head -10 || true
+          done
+          echo '--- context in dump ---'
+          F=$(grep -l 'revanced_bypass_image_region_restrictions' rvp/*.txt | head -1)
+          echo F=$F
+          grep -n -B25 -A35 'revanced_bypass_image_region_restrictions' "$F" | head -160 || true
